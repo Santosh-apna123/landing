@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santosh Kumar — PHP Laravel Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─── THEME VARS ─────────────────────────────────── */
+:root {
+  --bg:      #07070c;
+  --bg2:     #0e0e16;
+  --bg3:     #14141f;
+  --card:    #111119;
+  --border:  rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.12);
+  --text:    #c8c6d4;
+  --muted:   #6b6880;
+  --head:    #f0eef8;
+  --acc:     #a3ff6e;
+  --acc2:    #6ee06e;
+  --acc-dim: rgba(163,255,110,0.08);
+  --acc-glow:rgba(163,255,110,0.18);
+  --pill-bg: #13131c;
+  --nav-bg:  rgba(7,7,12,0.85);
+}
+[data-theme="light"] {
+  --bg:      #f6f5f0;
+  --bg2:     #eeecea;
+  --bg3:     #e6e3de;
+  --card:    #ffffff;
+  --border:  rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.14);
+  --text:    #3a3848;
+  --muted:   #7a7888;
+  --head:    #0d0c18;
+  --acc:     #2d9e2d;
+  --acc2:    #237a23;
+  --acc-dim: rgba(45,158,45,0.07);
+  --acc-glow:rgba(45,158,45,0.15);
+  --pill-bg: #eeecea;
+  --nav-bg:  rgba(246,245,240,0.88);
+}
+
+/* ─── BASE ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Instrument Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  transition: background .4s, color .4s;
+  overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+
+/* ─── NAV ──────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+  transition: background .4s;
+}
+.logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800; font-size: 20px; color: var(--head);
+  letter-spacing: -0.5px;
+}
+.logo em { color: var(--acc); font-style: normal; }
+.nav-center {
+  display: flex; align-items: center; gap: 4px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 5px 6px;
+}
+.nav-center a {
+  padding: 7px 18px;
+  border-radius: 99px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  transition: color .2s, background .2s;
+}
+.nav-center a:hover { color: var(--head); background: var(--bg2); }
+.nav-end { display: flex; align-items: center; gap: 10px; }
+.theme-pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  font-size: 13px; color: var(--muted);
+  cursor: pointer; transition: all .2s;
+  font-family: 'Instrument Sans', sans-serif;
+}
+.theme-pill:hover { border-color: var(--acc); color: var(--head); }
+.cta-nav {
+  padding: 9px 22px;
+  border-radius: 99px;
+  background: var(--acc);
+  color: #07070c;
+  font-weight: 600; font-size: 13.5px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  transition: opacity .2s, transform .15s;
+}
+.cta-nav:hover { opacity: .88; transform: translateY(-1px); }
+
+/* ─── HERO ─────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 0;
+  padding: 68px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* left panel */
+.hero-left {
+  padding: 80px 64px 80px 48px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; z-index: 1;
+}
+
+/* animated dot grid bg */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background-image: radial-gradient(circle, var(--border2) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 90% 90% at 30% 50%, black 30%, transparent 80%);
+}
+
+/* glow blob */
+.glow {
+  position: absolute; z-index: 0;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--acc-glow) 0%, transparent 65%);
+  top: 50%; left: -80px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 99px;
+  border: 1px solid rgba(163,255,110,0.3);
+  background: var(--acc-dim);
+  font-size: 12.5px; font-weight: 500; color: var(--acc);
+  margin-bottom: 28px;
+  width: fit-content;
+  animation: up .5s ease both;
+}
+.hero-eyebrow .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--acc);
+  animation: blink 2.2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+.hero-h1 {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(52px, 5.5vw, 88px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -3px;
+  color: var(--head);
+  margin-bottom: 28px;
+  animation: up .5s .08s ease both;
+}
+.hero-h1 .line-acc { color: var(--acc); }
+.hero-h1 .line-ghost {
+  -webkit-text-stroke: 1px var(--border2);
+  color: transparent;
+}
+
+.hero-p {
+  font-size: 17px; line-height: 1.8; color: var(--muted);
+  max-width: 480px; margin-bottom: 40px;
+  animation: up .5s .16s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 12px; align-items: center;
+  animation: up .5s .24s ease both;
+}
+.btn-acc {
+  padding: 15px 32px; border-radius: 14px;
+  background: var(--acc); color: #07070c;
+  font-weight: 700; font-size: 15px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  transition: transform .15s, box-shadow .2s, opacity .2s;
+}
+.btn-acc:hover { transform: translateY(-2px); box-shadow: 0 12px 32px var(--acc-glow); opacity: .92; }
+.btn-ghost {
+  padding: 14px 28px; border-radius: 14px;
+  border: 1px solid var(--border2);
+  background: var(--card);
+  color: var(--text); font-size: 14.5px; font-weight: 500;
+  transition: border-color .2s, transform .15s;
+}
+.btn-ghost:hover { border-color: var(--muted); transform: translateY(-2px); }
+
+.hero-badges {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-top: 44px;
+  animation: up .5s .32s ease both;
+}
+.hero-badge {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 16px; border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 13px; color: var(--text);
+}
+.hero-badge strong {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 20px; font-weight: 800; color: var(--head);
+  line-height: 1;
+}
+.hero-badge span { font-size: 12px; color: var(--muted); }
+
+/* right panel */
+.hero-right {
+  background: var(--bg2);
+  border-left: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 60px 40px;
+  position: relative; z-index: 1;
+  animation: up .5s .1s ease both;
+}
+.side-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 20px;
+}
+.skill-row {
+  display: flex; flex-direction: column; gap: 18px;
+  margin-bottom: 36px;
+}
+.sk {  }
+.sk-top { display: flex; justify-content: space-between; margin-bottom: 7px; }
+.sk-name { font-size: 13.5px; font-weight: 500; color: var(--text); }
+.sk-num { font-size: 12px; color: var(--acc); font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; }
+.sk-bar { height: 4px; background: var(--bg3); border-radius: 99px; overflow: hidden; }
+.sk-fill {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--acc2), var(--acc));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 1.4s cubic-bezier(.16,1,.3,1);
+}
+
+.side-stack-title {
+  font-size: 10px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 14px;
+}
+.stack-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  padding: 6px 13px; border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  font-size: 12px; color: var(--muted);
+  transition: border-color .2s, color .2s;
+}
+.chip:hover { border-color: var(--acc); color: var(--acc); }
+
+/* ─── MARQUEE ──────────────────────────────────── */
+.marquee-wrap {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+  padding: 16px 0;
+}
+.marquee-inner {
+  display: flex; gap: 0; width: max-content;
+  animation: scroll 24s linear infinite;
+}
+.marquee-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 28px;
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  white-space: nowrap;
+}
+.marquee-item::after { content: '◆'; color: var(--acc); font-size: 8px; margin-left: 28px; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* ─── SECTIONS ─────────────────────────────────── */
+.section { padding: 100px 48px; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.eyebrow {
+  display: inline-block;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--acc);
+  margin-bottom: 14px;
+}
+.section-h {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(32px, 3.5vw, 52px);
+  font-weight: 800; color: var(--head);
+  letter-spacing: -1.5px; line-height: 1.1;
+  margin-bottom: 16px;
+}
+.section-sub { font-size: 16px; color: var(--muted); line-height: 1.75; max-width: 520px; }
+
+/* ─── SERVICES ─────────────────────────────────── */
+.services-wrap {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 60px; margin-top: 64px; align-items: start;
+}
+.services-list { display: flex; flex-direction: column; gap: 4px; }
+.srv-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 20px; border-radius: 14px;
+  cursor: pointer; transition: background .2s;
+  border: 1px solid transparent;
+}
+.srv-item:hover, .srv-item.active {
+  background: var(--card);
+  border-color: var(--border2);
+}
+.srv-item.active .srv-icon { background: var(--acc-dim); border-color: var(--acc); }
+.srv-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+  transition: background .2s, border-color .2s;
+}
+.srv-info { min-width: 0; }
+.srv-name { font-size: 14.5px; font-weight: 600; color: var(--head); }
+.srv-short { font-size: 12px; color: var(--muted); }
+
+.service-detail {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 40px;
+  min-height: 340px;
+  display: none;
+}
+.service-detail.show { display: block; }
+.sd-icon { font-size: 36px; margin-bottom: 20px; }
+.sd-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 26px; font-weight: 800; color: var(--head);
+  letter-spacing: -0.5px; margin-bottom: 14px;
+}
+.sd-desc { font-size: 15px; color: var(--muted); line-height: 1.8; margin-bottom: 24px; }
+.sd-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.sd-feat {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; color: var(--text);
+}
+.sd-feat::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); flex-shrink: 0; }
+.sd-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.sd-tag {
+  padding: 5px 14px; border-radius: 99px;
+  background: var(--acc-dim); border: 1px solid rgba(163,255,110,.2);
+  font-size: 12px; color: var(--acc); font-weight: 500;
+}
+
+/* ─── WHY ME ───────────────────────────────────── */
+.why-section { background: var(--bg2); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1px; margin-top: 64px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 20px; overflow: hidden;
+}
+.why-cell {
+  background: var(--card);
+  padding: 36px 28px;
+  transition: background .2s;
+}
+.why-cell:hover { background: var(--bg3); }
+.why-num {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 48px; font-weight: 800;
+  color: var(--acc); opacity: .2;
+  line-height: 1; margin-bottom: 18px;
+}
+.why-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; color: var(--head); margin-bottom: 10px; }
+.why-desc { font-size: 13.5px; color: var(--muted); line-height: 1.75; }
+
+/* ─── PROCESS ──────────────────────────────────── */
+.process-row {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 0; margin-top: 64px; position: relative;
+}
+.process-row::before {
+  content: '';
+  position: absolute; top: 26px; left: 12.5%; right: 12.5%;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--acc) 0, var(--acc) 6px, transparent 6px, transparent 14px);
+  opacity: .25;
+}
+.p-step { padding: 0 24px; text-align: center; position: relative; z-index: 1; }
+.p-num {
+  width: 52px; height: 52px; border-radius: 14px;
+  border: 1px solid var(--acc);
+  background: var(--bg2);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 20px;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 17px; font-weight: 800; color: var(--acc);
+}
+.p-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700; color: var(--head); margin-bottom: 8px; }
+.p-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ─── TESTIMONIALS ─────────────────────────────── */
+.testi-section { background: var(--bg2); }
+.testi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-top: 56px;
+}
+.testi-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px; padding: 28px;
+  transition: border-color .2s, transform .2s;
+}
+.testi-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+.testi-stars { color: #f5c842; font-size: 14px; margin-bottom: 14px; letter-spacing: 2px; }
+.testi-text { font-size: 14px; color: var(--text); line-height: 1.75; margin-bottom: 20px; font-style: italic; }
+.testi-person { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--acc-dim); border: 1px solid var(--acc);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 13px; color: var(--acc);
+}
+.testi-name { font-size: 13.5px; font-weight: 600; color: var(--head); }
+.testi-role { font-size: 12px; color: var(--muted); }
+
+/* ─── CTA ──────────────────────────────────────── */
+.cta-section {
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(ellipse 70% 80% at 50% 50%, var(--acc-dim), transparent 70%);
+}
+.cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.cta-h {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800; color: var(--head);
+  letter-spacing: -2px; line-height: 1.08;
+  margin-bottom: 22px;
+}
+.cta-h em { color: var(--acc); font-style: normal; }
+.cta-p { font-size: 16px; color: var(--muted); line-height: 1.75; margin-bottom: 40px; }
+.cta-links {
+  display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 40px;
+}
+.cta-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 14px 22px; border-radius: 14px;
+  border: 1px solid var(--border2);
+  background: var(--card);
+  font-size: 14px; color: var(--text);
+  transition: border-color .2s, transform .15s;
+}
+.cta-link:hover { border-color: var(--acc); transform: translateY(-2px); }
+.cta-link .i { font-size: 18px; }
+
+/* ─── FOOTER ───────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.foot-left { font-size: 13px; color: var(--muted); }
+.foot-right { display: flex; gap: 24px; }
+.foot-right a { font-size: 13px; color: var(--muted); transition: color .2s; }
+.foot-right a:hover { color: var(--acc); }
+
+/* ─── ANIMATIONS ───────────────────────────────── */
+@keyframes up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ───────────────────────────────── */
+@media (max-width: 1024px) {
+  nav { padding: 0 28px; }
+  .nav-center { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 60px 28px; }
+  .services-wrap { grid-template-columns: 1fr; }
+  .service-detail { display: block !important; }
+  .services-list { flex-direction: row; flex-wrap: wrap; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .process-row { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .process-row::before { display: none; }
+  .testi-grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 70px 28px; }
+  footer { padding: 24px 28px; }
+}
+@media (max-width: 640px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .cta-h { letter-spacing: -1px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">SK<em>.</em></a>
+  <div class="nav-center">
+    <a href="#services">Services</a>
+    <a href="#why">Why Me</a>
+    <a href="#process">Process</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="nav-end">
+    <button class="theme-pill" id="themeToggle">
+      <span id="themeIcon">🌙</span> <span id="themeLabel">Dark</span>
+    </button>
+    <a href="mailto:sk6967451@gmail.com" class="cta-nav">Hire Me ↗</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="glow"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="dot"></div>
+      Available for new projects — New Delhi, India
+    </div>
+    <h1 class="hero-h1">
+      PHP Laravel<br>
+      <span class="line-acc">Developer</span><br>
+      <span class="line-ghost">for Hire.</span>
+    </h1>
+    <p class="hero-p">I build fast, scalable web applications and REST APIs using Laravel. 2+ years of experience, 15+ projects delivered, clean code guaranteed.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-acc">Start a Project →</a>
+      <a href="https://santosh-apna123.github.io/port_new/" target="_blank" class="btn-ghost">View Portfolio</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge">
+        <strong>15</strong>
+        <div><span>Projects</span><br><span>delivered</span></div>
+      </div>
+      <div class="hero-badge">
+        <strong>2+</strong>
+        <div><span>Years</span><br><span>experience</span></div>
+      </div>
+      <div class="hero-badge">
+        <strong>10</strong>
+        <div><span>Happy</span><br><span>clients</span></div>
+      </div>
+      <div class="hero-badge">
+        <strong>30%</strong>
+        <div><span>Avg load</span><br><span>time saved</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="side-label">Technical Proficiency</div>
+    <div class="skill-row" id="heroSkills">
+      <div class="sk"><div class="sk-top"><span class="sk-name">PHP / Laravel</span><span class="sk-num">80%</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.80"></div></div></div>
+      <div class="sk"><div class="sk-top"><span class="sk-name">MySQL / Database</span><span class="sk-num">75%</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.75"></div></div></div>
+      <div class="sk"><div class="sk-top"><span class="sk-name">REST APIs</span><span class="sk-num">78%</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.78"></div></div></div>
+      <div class="sk"><div class="sk-top"><span class="sk-name">HTML / CSS / Bootstrap</span><span class="sk-num">90%</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.90"></div></div></div>
+      <div class="sk"><div class="sk-top"><span class="sk-name">JavaScript / AJAX</span><span class="sk-num">70%</span></div><div class="sk-bar"><div class="sk-fill" data-w="0.70"></div></div></div>
+    </div>
+    <div class="side-stack-title">Tech Stack</div>
+    <div class="stack-chips">
+      <span class="chip">Laravel</span><span class="chip">PHP 8</span><span class="chip">MySQL</span>
+      <span class="chip">Bootstrap</span><span class="chip">Composer</span><span class="chip">Git</span>
+      <span class="chip">JWT Auth</span><span class="chip">Razorpay</span><span class="chip">cPanel</span>
+      <span class="chip">Blade</span><span class="chip">AJAX</span><span class="chip">Unit Test</span>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <span class="marquee-item">PHP Laravel</span>
+    <span class="marquee-item">REST APIs</span>
+    <span class="marquee-item">MySQL</span>
+    <span class="marquee-item">E-Commerce</span>
+    <span class="marquee-item">Bootstrap 5</span>
+    <span class="marquee-item">Payment Gateway</span>
+    <span class="marquee-item">MVC Architecture</span>
+    <span class="marquee-item">CRM Systems</span>
+    <span class="marquee-item">Unit Testing</span>
+    <span class="marquee-item">Blade Templates</span>
+    <span class="marquee-item">Git & GitHub</span>
+    <span class="marquee-item">Web Apps</span>
+    <span class="marquee-item">PHP Laravel</span>
+    <span class="marquee-item">REST APIs</span>
+    <span class="marquee-item">MySQL</span>
+    <span class="marquee-item">E-Commerce</span>
+    <span class="marquee-item">Bootstrap 5</span>
+    <span class="marquee-item">Payment Gateway</span>
+    <span class="marquee-item">MVC Architecture</span>
+    <span class="marquee-item">CRM Systems</span>
+    <span class="marquee-item">Unit Testing</span>
+    <span class="marquee-item">Blade Templates</span>
+    <span class="marquee-item">Git & GitHub</span>
+    <span class="marquee-item">Web Apps</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-inner">
+    <div class="eyebrow">What I Do</div>
+    <h2 class="section-h">Services I Offer</h2>
+    <p class="section-sub">Click any service to see full details, deliverables, and tech stack used.</p>
+
+    <div class="services-wrap">
+      <div class="services-list" id="srvList">
+        <div class="srv-item active" data-srv="0">
+          <div class="srv-icon">🛒</div>
+          <div class="srv-info"><div class="srv-name">E-Commerce</div><div class="srv-short">Full store with payments</div></div>
+        </div>
+        <div class="srv-item" data-srv="1">
+          <div class="srv-icon">⚙️</div>
+          <div class="srv-info"><div class="srv-name">REST API</div><div class="srv-short">For apps & integrations</div></div>
+        </div>
+        <div class="srv-item" data-srv="2">
+          <div class="srv-icon">📊</div>
+          <div class="srv-info"><div class="srv-name">Web App / CRM</div><div class="srv-short">Custom business tools</div></div>
+        </div>
+        <div class="srv-item" data-srv="3">
+          <div class="srv-icon">🔧</div>
+          <div class="srv-info"><div class="srv-name">Bug Fix & Optimize</div><div class="srv-short">Speed & code quality</div></div>
+        </div>
+        <div class="srv-item" data-srv="4">
+          <div class="srv-icon">🌐</div>
+          <div class="srv-info"><div class="srv-name">Business Website</div><div class="srv-short">Figma to code</div></div>
+        </div>
+        <div class="srv-item" data-srv="5">
+          <div class="srv-icon">🚀</div>
+          <div class="srv-info"><div class="srv-name">Deploy & Host</div><div class="srv-short">VPS, cPanel, cloud</div></div>
+        </div>
+      </div>
+
+      <div id="srvDetails">
+        <div class="service-detail show">
+          <div class="sd-icon">🛒</div>
+          <div class="sd-title">E-Commerce Development</div>
+          <div class="sd-desc">Complete online store built with Laravel — from product catalog to checkout. Integrated with Razorpay, Stripe or PayPal for seamless payments.</div>
+          <div class="sd-features">
+            <div class="sd-feat">Product catalog with categories, filters & search</div>
+            <div class="sd-feat">Shopping cart & secure checkout flow</div>
+            <div class="sd-feat">Payment gateway integration (Razorpay / Stripe)</div>
+            <div class="sd-feat">Order management & admin dashboard</div>
+            <div class="sd-feat">User authentication & order history</div>
+          </div>
+          <div class="sd-tags"><span class="sd-tag">Laravel</span><span class="sd-tag">MySQL</span><span class="sd-tag">Blade</span><span class="sd-tag">Bootstrap</span><span class="sd-tag">Razorpay API</span></div>
+        </div>
+        <div class="service-detail">
+          <div class="sd-icon">⚙️</div>
+          <div class="sd-title">REST API Development</div>
+          <div class="sd-desc">Secure, well-documented REST APIs for your mobile app, React/Vue SPA, or third-party service integrations. Built with Laravel API resources.</div>
+          <div class="sd-features">
+            <div class="sd-feat">JWT / Sanctum authentication</div>
+            <div class="sd-feat">Clean RESTful endpoints with proper HTTP codes</div>
+            <div class="sd-feat">Rate limiting, validation & error handling</div>
+            <div class="sd-feat">Postman collection documentation included</div>
+            <div class="sd-feat">Third-party API integration (SMS, email, maps)</div>
+          </div>
+          <div class="sd-tags"><span class="sd-tag">Laravel API</span><span class="sd-tag">JWT</span><span class="sd-tag">Sanctum</span><span class="sd-tag">Postman</span></div>
+        </div>
+        <div class="service-detail">
+          <div class="sd-icon">📊</div>
+          <div class="sd-title">Web App / CRM System</div>
+          <div class="sd-desc">Custom-built web applications for your specific business needs — CRMs, dashboards, booking systems, task managers, or anything you can describe.</div>
+          <div class="sd-features">
+            <div class="sd-feat">Role-based user access & permissions</div>
+            <div class="sd-feat">Real-time features with AJAX</div>
+            <div class="sd-feat">Reports, analytics & data export</div>
+            <div class="sd-feat">Email notifications & reminders</div>
+            <div class="sd-feat">Clean MVC architecture — easy to maintain</div>
+          </div>
+          <div class="sd-tags"><span class="sd-tag">Laravel</span><span class="sd-tag">AJAX</span><span class="sd-tag">MySQL</span><span class="sd-tag">Chart.js</span></div>
+        </div>
+        <div class="service-detail">
+          <div class="sd-icon">🔧</div>
+          <div class="sd-title">Bug Fixing & Optimization</div>
+          <div class="sd-desc">Already have a Laravel app that's slow or broken? I'll diagnose, fix, and optimize it — reducing load times by up to 30% for past clients.</div>
+          <div class="sd-features">
+            <div class="sd-feat">Query optimization & N+1 problem fixes</div>
+            <div class="sd-feat">Code refactoring & technical debt cleanup</div>
+            <div class="sd-feat">Laravel version upgrade</div>
+            <div class="sd-feat">Security vulnerability patching</div>
+            <div class="sd-feat">Performance profiling & caching setup</div>
+          </div>
+          <div class="sd-tags"><span class="sd-tag">Debugging</span><span class="sd-tag">Performance</span><span class="sd-tag">Refactor</span><span class="sd-tag">Cache</span></div>
+        </div>
+        <div class="service-detail">
+          <div class="sd-icon">🌐</div>
+          <div class="sd-title">Business Website</div>
+          <div class="sd-desc">Pixel-perfect responsive websites for businesses — from a simple landing page to a full multi-page company site. Figma design to HTML/CSS conversion.</div>
+          <div class="sd-features">
+            <div class="sd-feat">Responsive design — mobile, tablet, desktop</div>
+            <div class="sd-feat">Figma / Adobe XD to HTML conversion</div>
+            <div class="sd-feat">Contact form with email notifications</div>
+            <div class="sd-feat">SEO-friendly HTML structure</div>
+            <div class="sd-feat">Fast load time & image optimization</div>
+          </div>
+          <div class="sd-tags"><span class="sd-tag">HTML/CSS</span><span class="sd-tag">Bootstrap</span><span class="sd-tag">JavaScript</span><span class="sd-tag">Figma</span></div>
+        </div>
+        <div class="service-detail">
+          <div class="sd-icon">🚀</div>
+          <div class="sd-title">Deployment & Hosting</div>
+          <div class="sd-desc">Take your Laravel app from localhost to live — on shared hosting, VPS, or cloud. Full server configuration, SSL, cron jobs, and monitoring setup.</div>
+          <div class="sd-features">
+            <div class="sd-feat">cPanel, VPS (Ubuntu), DigitalOcean, AWS</div>
+            <div class="sd-feat">SSL certificate setup & domain config</div>
+            <div class="sd-feat">Database migration & seeding on server</div>
+            <div class="sd-feat">Cron jobs, queues & scheduler setup</div>
+            <div class="sd-feat">CI/CD pipeline configuration</div>
+          </div>
+          <div class="sd-tags"><span class="sd-tag">cPanel</span><span class="sd-tag">VPS</span><span class="sd-tag">SSL</span><span class="sd-tag">CI/CD</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="section why-section" id="why">
+  <div class="section-inner">
+    <div class="eyebrow">Why Choose Me</div>
+    <h2 class="section-h">What Makes Me Different</h2>
+    <div class="why-grid">
+      <div class="why-cell"><div class="why-num">01</div><div class="why-title">Clean, Maintainable Code</div><div class="why-desc">I follow MVC best practices, write documented code, and use Git properly — so any future developer can easily work with it.</div></div>
+      <div class="why-cell"><div class="why-num">02</div><div class="why-title">On-Time Delivery</div><div class="why-desc">I communicate proactively, set realistic deadlines, and stick to them. No ghosting, no last-minute surprises.</div></div>
+      <div class="why-cell"><div class="why-num">03</div><div class="why-title">Full-Stack Capable</div><div class="why-desc">Backend to frontend — I handle the complete development cycle, saving you from managing multiple freelancers.</div></div>
+      <div class="why-cell"><div class="why-num">04</div><div class="why-title">7-Day Free Support</div><div class="why-desc">Free bug fixes for 7 days after delivery. Clear handover documentation. Always available for follow-up work.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section" id="process">
+  <div class="section-inner">
+    <div class="eyebrow">How It Works</div>
+    <h2 class="section-h">My Work Process</h2>
+    <p class="section-sub">Simple, transparent, and efficient — from your idea to a live product.</p>
+    <div class="process-row">
+      <div class="p-step"><div class="p-num">01</div><div class="p-title">Discovery Call</div><div class="p-desc">We discuss your requirements, timeline, and budget. I ask the right questions to understand exactly what you need.</div></div>
+      <div class="p-step"><div class="p-num">02</div><div class="p-title">Proposal & Quote</div><div class="p-desc">Clear proposal with scope, deliverables, timeline, and fixed price. No hidden charges or scope creep.</div></div>
+      <div class="p-step"><div class="p-num">03</div><div class="p-title">Development</div><div class="p-desc">Regular updates at each milestone. You review progress and give feedback at every stage.</div></div>
+      <div class="p-step"><div class="p-num">04</div><div class="p-title">Delivery & Support</div><div class="p-desc">Live deployment, source code, documentation, and 7 days of free post-launch support.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi-section" id="testimonials">
+  <div class="section-inner">
+    <div class="eyebrow">Client Reviews</div>
+    <h2 class="section-h">What Clients Say</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Santosh delivered our Laravel e-commerce site ahead of schedule. The code was clean, well-documented, and the payment integration worked perfectly on the first deployment."</div>
+        <div class="testi-person">
+          <div class="testi-avatar">RK</div>
+          <div><div class="testi-name">Rahul Khanna</div><div class="testi-role">E-commerce Business Owner</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Our old PHP site was extremely slow. Santosh optimized the queries and refactored the code — page load went from 8 seconds to under 2. Highly recommend!"</div>
+        <div class="testi-person">
+          <div class="testi-avatar">PM</div>
+          <div><div class="testi-name">Priya Mehra</div><div class="testi-role">SaaS Startup Founder</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-text">"Built our CRM from scratch — exactly what we described. Communication was excellent throughout, and he was always available for quick revisions. Will hire again."</div>
+        <div class="testi-person">
+          <div class="testi-avatar">AV</div>
+          <div><div class="testi-name">Amit Verma</div><div class="testi-role">Agency Director</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-section" id="contact">
+  <div class="cta-inner">
+    <div class="eyebrow">Let's Work Together</div>
+    <h2 class="cta-h">Have a Project <em>in Mind?</em></h2>
+    <p class="cta-p">Whether it's a quick bug fix or a full application build — tell me about your project and I'll respond within 24 hours with a free consultation.</p>
+    <div class="cta-links">
+      <a href="mailto:sk6967451@gmail.com" class="cta-link"><span class="i">📧</span> sk6967451@gmail.com</a>
+      <a href="tel:+919693852800" class="cta-link"><span class="i">📞</span> +91 96938 52800</a>
+      <a href="https://www.linkedin.com/in/santosh-kumar-543276265/" target="_blank" class="cta-link"><span class="i">💼</span> LinkedIn</a>
+      <a href="https://github.com/santosh-apna123" target="_blank" class="cta-link"><span class="i">💻</span> GitHub</a>
+    </div>
+    <a href="#" target="_blank" class="btn-acc">Send Project Details →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-left">© 2025 Santosh Kumar — PHP Laravel Developer, New Delhi</div>
+  <div class="foot-right">
+    <a href="https://github.com/santosh-apna123" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/santosh-kumar-543276265/" target="_blank">LinkedIn</a>
+    <a href="https://santosh-apna123.github.io/port_new/" target="_blank">Portfolio</a>
+    <a href="https://santosh-apna123.github.io/images/Santosh_kumar_resume_Updated.pdf" target="_blank">Resume</a>
+  </div>
+</footer>
+
+<script>
+// ── Theme toggle
+const btn = document.getElementById('themeToggle');
+const icon = document.getElementById('themeIcon');
+const label = document.getElementById('themeLabel');
+btn.addEventListener('click', () => {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  document.documentElement.dataset.theme = dark ? 'light' : 'dark';
+  icon.textContent = dark ? '☀️' : '🌙';
+  label.textContent = dark ? 'Light' : 'Dark';
+});
+
+// ── Services switcher
+const srvItems = document.querySelectorAll('.srv-item');
+const srvDetails = document.querySelectorAll('.service-detail');
+srvItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const idx = +item.dataset.srv;
+    srvItems.forEach(i => i.classList.remove('active'));
+    srvDetails.forEach(d => d.classList.remove('show'));
+    item.classList.add('active');
+    srvDetails[idx].classList.add('show');
+  });
+});
+
+// ── Skill bars animate on scroll
+const fills = document.querySelectorAll('.sk-fill');
+const skillsObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('.sk-fill').forEach(f => {
+      f.style.transform = `scaleX(${f.dataset.w})`;
+    });
+    skillsObs.unobserve(e.target);
+  });
+}, { threshold: 0.3 });
+const heroSkills = document.getElementById('heroSkills');
+if (heroSkills) skillsObs.observe(heroSkills);
+
+// Animate on page load too (hero right panel is visible immediately)
+setTimeout(() => {
+  document.querySelectorAll('.sk-fill').forEach(f => {
+    f.style.transform = `scaleX(${f.dataset.w})`;
+  });
+}, 600);
+</script>
+</body>
+</html>
